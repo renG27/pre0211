@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_purchase_request_line_tree_inherit_extension" model="ir.ui.view">
+        <field name="name">purchase.request.line.tree.inherit.extension</field>
+        <field name="model">purchase.request.line</field>
+        <field name="inherit_id" ref="purchase_request.purchase_request_line_tree"/>
+        <field name="arch" type="xml">
+            
+            <xpath expr="//field[@name='purchased_qty']" position="after">
+                <field name="qty_not_purchased"/>
+            </xpath>
+
+            <xpath expr="//field[@name='purchase_state']" position="attributes">
+                <attribute name="decoration-info">purchase_state in ('draft', 'sent', 'to approve')</attribute>
+                <attribute name="decoration-warning">purchase_state == 'partially'</attribute>
+                <attribute name="decoration-success">purchase_state in ('done', 'purchase')</attribute>
+                <attribute name="decoration-muted">purchase_state == 'cancel'</attribute>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>
